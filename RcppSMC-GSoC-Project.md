@@ -1,6 +1,4 @@
-# RcppSMC GSoC Project
-
-The [RcppSMC](https://cran.r-project.org/package=RcppSMC) package provides access to the sequential Monte Carlo template class ([Johansen, 2009](https://www.jstatsoft.org/article/view/v030i06)) through R. The aim of the RcppSMC 2017 Google Summer of Code [project](https://github.com/rstats-gsoc/gsoc2017/wiki/RcppSMC) is to develop and enhance the existing package. This page describes the progress made during GSoC.
+This page describes the progress made on the 2017 Google Summer of Code [project](https://github.com/rstats-gsoc/gsoc2017/wiki/RcppSMC) RcppSMC, which is based on developing and enhancing the existing CRAN package [RcppSMC](https://cran.r-project.org/package=RcppSMC).
 
 **Student**:
 
@@ -23,7 +21,7 @@ Thank you Adam and Dirk for giving me the chance to work on this exciting projec
 
 Sequential Monte Carlo (SMC) methods use importance sampling and resampling steps to sample from a sequence of distributions. A common application of SMC is in signal processing, where SMC algorithms known as particle filters can be used to solve filtering problems. More recently, SMC methods have been used to perform inference in the context of static models. SMC can represent a powerful alternative to Markov chain Monte Carlo (MCMC) in this context because it is naturally adaptive, capable of sampling from complex and multimodal targets, and provides an estimate of the normalizing constant as a byproduct of the method.
 
-The SMC template class (SMCTC) of Johansen (2009) provides a library in C++ for general SMC methods. This library offers a single framework for easy implementation of SMC algorithms including particle filters and the more complex SMC samplers of Del Moral, Doucet and Jasra (2006). In 2012, Dirk Eddelbuettel and Adam Johansen developed RcppSMC, which provides access to SMCTC through R.
+The [SMC template class (SMCTC)](https://www.jstatsoft.org/article/view/v030i06) of Johansen (2009) provides a library in C++ for general SMC methods. This library offers a single framework for easy implementation of SMC algorithms including particle filters and the more complex SMC samplers of Del Moral, Doucet and Jasra (2006). In 2012, Dirk Eddelbuettel and Adam Johansen developed [RcppSMC](https://cran.r-project.org/package=RcppSMC), which provides access to SMCTC through R.
 
 Prior to GSoC, RcppSMC provided a general library for SMC methods and contained three particle filtering examples. Some of the goals that were achieved during GSoC were
 * Making it easier for users to adapt parameters based on the population of particles, a major benefit of SMC over standard MCMC
