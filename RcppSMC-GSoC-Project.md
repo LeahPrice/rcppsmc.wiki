@@ -11,7 +11,7 @@ This page describes the progress made on the 2017 Google Summer of Code [project
 
 **Host organisation**:
 
-The R Project for Statistical Computing
+[The R Project for Statistical Computing](https://www.r-project.org/)
 
 **Acknowledgements:**
 
