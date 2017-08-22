@@ -38,7 +38,9 @@ Work on the library:
 
 Work on the examples:
 * Added an example of SMC for static Bayesian models. Simple data annealing and likelihood annealing approaches to this example were both implemented ([9](https://github.com/eddelbuettel/rcppsmc/issues/9) and [10](https://github.com/eddelbuettel/rcppsmc/pull/10)). To demonstrate the new features for adaptation, which is essential for efficient implementation with static models, an adaptive version of likelihood annealing SMC was also implemented ([18](https://github.com/eddelbuettel/rcppsmc/issues/18) and [22](https://github.com/eddelbuettel/rcppsmc/pull/22)).
-* Added an example to demonstrate how particle marginal Metropolis Hastings (and exact-approximate methods which use particle filtering estimates of the likelihood more generally) can be performed with the library ([11](https://github.com/eddelbuettel/rcppsmc/issues/11) and [13](https://github.com/eddelbuettel/rcppsmc/pull/13)). This example could not have been implemented with the previous library.
+* Added an example to demonstrate how particle marginal Metropolis Hastings (and exact-approximate methods which use particle filtering estimates of the likelihood more generally) can be performed with the library ([11](https://github.com/eddelbuettel/rcppsmc/issues/11) and [13](https://github.com/eddelbuettel/rcppsmc/pull/13)). This example could not have been implemented with the existing library.
+
+The [repository](https://github.com/LeahPrice/rcppsmc) connected to this wiki shows the progress on this work before formal pull requests were made.
 
 ## Future Work
 
