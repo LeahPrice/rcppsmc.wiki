@@ -23,7 +23,7 @@ Sequential Monte Carlo (SMC) methods use importance sampling and resampling to s
 
 Johansen (2009) developed the SMC template class [(SMCTC)](https://www.jstatsoft.org/article/view/v030i06) library in C++ for easy, efficient implementation of SMC methods. This library offers a single framework for SMC algorithms including particle filters and the more complex SMC samplers of Del Moral, Doucet and Jasra (2006). In 2012, Dirk Eddelbuettel and Adam Johansen developed [RcppSMC](https://cran.r-project.org/package=RcppSMC), which provides access to SMCTC through R.
 
-Prior to GSoC, RcppSMC provided support for a wide range of SMC methods and included three particle filtering examples. However, there were some commonly used and desirable SMC methods which were either not possible to use with the existing library or required significant work by the user. The work done during GSoC was based around improving functionality and making common tasks easier for the user.
+Prior to GSoC, RcppSMC provided support for a wide range of SMC methods and included three particle filtering examples. However, there were some commonly used and desirable SMC methods which were either not possible to implement with the existing library or required significant work by the user. The work done during GSoC was based around improving functionality and making common tasks easier for the user.
 
 ## Progress
 
