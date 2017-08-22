@@ -15,53 +15,49 @@ This page describes the progress made on the 2017 Google Summer of Code [project
 
 **Acknowledgements:**
 
-Thank you Adam and Dirk for giving me the chance to work on this exciting project. I have learnt a lot from both of you, especially on open source projects, C++ and particle filtering methods. I really appreciate the time you've spent explaining new concepts to me and discussing implementation details with me. I would also like to thank my PhD supervisor [Chris Drovandi](http://staff.qut.edu.au/staff/drovandi/) for supporting and encouraging my involvement in GSoC and for valuable discussions around adaptive SMC methods which are implemented here.
+Thank you Adam and Dirk for giving me the chance to work on this exciting project. I've learnt a lot from both of you, especially on open source projects, C++ and particle filtering methods. I really appreciate the time you've spent explaining new concepts to me and discussing implementation details with me. I would also like to thank my PhD supervisor [Chris Drovandi](http://staff.qut.edu.au/staff/drovandi/) for encouraging my involvement in GSoC and for providing additional insights.
 
 ## Background
 
-Sequential Monte Carlo (SMC) methods use importance sampling and resampling steps to sample from a sequence of distributions. A common application of SMC is in signal processing, where SMC algorithms known as particle filters can be used to solve filtering problems. More recently, SMC methods have been used to perform inference in the context of static models. SMC can represent a powerful alternative to Markov chain Monte Carlo (MCMC) in this context because it is naturally adaptive, capable of sampling from complex and multimodal targets, and provides an estimate of the normalizing constant as a byproduct of the method.
+Sequential Monte Carlo (SMC) methods use importance sampling and resampling to sample from a sequence of distributions. A common application of SMC is in signal processing, where SMC algorithms known as particle filters can be used to solve filtering problems. More recently, SMC methods have been used to perform inference in the context of static models. SMC can represent a powerful alternative to Markov chain Monte Carlo (MCMC) in this context because it is naturally adaptive, capable of sampling from complex and multimodal targets, and provides an estimate of the normalizing constant as a byproduct of the method.
 
-The [SMC template class (SMCTC)](https://www.jstatsoft.org/article/view/v030i06) of Johansen (2009) provides a library in C++ for general SMC methods. This library offers a single framework for easy implementation of SMC algorithms including particle filters and the more complex SMC samplers of Del Moral, Doucet and Jasra (2006). In 2012, Dirk Eddelbuettel and Adam Johansen developed [RcppSMC](https://cran.r-project.org/package=RcppSMC), which provides access to SMCTC through R.
+Johansen (2009) developed the SMC template class [(SMCTC)](https://www.jstatsoft.org/article/view/v030i06) library in C++ for easy, efficient implementation of SMC methods. This library offers a single framework for SMC algorithms including particle filters and the more complex SMC samplers of Del Moral, Doucet and Jasra (2006). In 2012, Dirk Eddelbuettel and Adam Johansen developed [RcppSMC](https://cran.r-project.org/package=RcppSMC), which provides access to SMCTC through R.
 
-Prior to GSoC, RcppSMC provided a general library for SMC methods and contained three particle filtering examples. Some of the goals that were achieved during GSoC were
-* Making it easier for users to adapt parameters based on the population of particles, a major benefit of SMC over standard MCMC
-* Providing an estimate of the normalizing constant, which is useful both for Bayesian model choice and for pseudo-marginal methods where particle filters can be used to estimate the likelihood
-* Updating the packaging and interface by using Rcpp attributes
-* Vectorizing some of the algorithm internals to take advantage of the parallelisable nature of SMC
-* Adding examples which demonstrate how the library can be used to perform inference on static models and how particle marginal Metropolis Hastings can be applied within the library.
-
+Prior to GSoC, RcppSMC provided support for a wide range of SMC methods and included three particle filtering examples. However, there were some commonly used and desirable SMC methods which were either not possible to use with the existing library or required significant work by the user. The work done during GSoC was based around improving functionality and making common tasks easier for the user.
 
 ## Progress
 
 Details on the progress made during GSoC, including links to issue tickets and pull requests, are given below.
 
-Changes to the library:
-* Switched to population level objects (\ghpr{2} and \ghpr{3}). This change was done early on as it affects many parts of the library.
-* Switching to Rcpp attributes and automatic RNGscope (\ghpr{2}, \ghpr{4} and \ghpr{5}). 
-* Added multiple normalizing constant estimators (\ghpr{7}).
-* Added a framework for additional algorithm parameters and adaptation (\ghit{16} and \ghpr{19}).
-* Added common adaptation methods for static Bayesian models (\ghit{17} and \ghpr{20}).
+Work on the library:
+* The packaging and interface were updated to use Rcpp attributes and the automatic RNGscope ([4](https://github.com/eddelbuettel/rcppsmc/pull/4) and [5](https://github.com/eddelbuettel/rcppsmc/pull/5)). This led to a simpler interface from R and simplified use of random number generators in the examples.
+* Provided a generally applicable estimator for the ratio of normalizing constants and improved the existing estimators which are relevant to a small subset of cases ([7](https://github.com/eddelbuettel/rcppsmc/pull/7)). The normalizing constant is useful for Bayesian model choice and for pseudo-marginal methods where the likelihood can be estimated as the normalizing constant from a particle filter.
+* Provided a framework for additional algorithm parameters and their adaptation ([16](https://github.com/eddelbuettel/rcppsmc/issues/16), [19](https://github.com/eddelbuettel/rcppsmc/pull/19), [23](https://github.com/eddelbuettel/rcppsmc/issues/23) and [24](https://github.com/eddelbuettel/rcppsmc/pull/24)). Being able to adapt the parameters based on the population of particles is a major benefit of SMC over standard MCMC, and this was not possible to do using the library prior to GSoC. Users can now adapt the parameters at several stages (including before an MCMC step).
+* Added common adaptation methods for static Bayesian models ([17](https://github.com/eddelbuettel/rcppsmc/issues/17), [20](https://github.com/eddelbuettel/rcppsmc/pull/20) and [21](https://github.com/eddelbuettel/rcppsmc/pull/21)), including adaptation of the number of MCMC repeats, the covariance matrix for MCMC proposals and the temperature schedule.
+* Switched to a population level object rather than a particle level object ([2](https://github.com/eddelbuettel/rcppsmc/pull/2) and [3](https://github.com/eddelbuettel/rcppsmc/pull/3)). This change was done early on as it affected many parts of the library. Some of the internal code was vectorized, and further work on vectorization is planned (see future work section) to take advantage of the parallel nature of SMC.
 
-Additional examples:
-* Added an example of SMC for static Bayesian models (\ghit{9} and \ghpr{10}). Data annealing SMC, likelihood annealing SMC and likelihood annealing SMC with adapted parameters were all implemented for this example. 
-* Added an example of particle marginal Metropolis Hastings which could not have been implemented with the previous library (\ghit{11} and \ghpr{13}).
+Work on the examples:
+* Added an example of SMC for static Bayesian models. Simple data annealing and likelihood annealing approaches to this example were both implemented ([9](https://github.com/eddelbuettel/rcppsmc/issues/9) and [10](https://github.com/eddelbuettel/rcppsmc/pull/10)). To demonstrate the new features for adaptation, which is essential for efficient implementation with static models, an adaptive version of likelihood annealing SMC was also implemented ([18](https://github.com/eddelbuettel/rcppsmc/issues/18) and [22](https://github.com/eddelbuettel/rcppsmc/pull/22)).
+* Added an example to demonstrate how particle marginal Metropolis Hastings (and exact-approximate methods which use particle filtering estimates of the likelihood more generally) can be performed with the library ([11](https://github.com/eddelbuettel/rcppsmc/issues/11) and [13](https://github.com/eddelbuettel/rcppsmc/pull/13)). This example could not have been implemented with the previous library.
 
-## Future work
+## Future Work
 
-**_This section is not completed yet_**
+Some further developments which are planned for this package are given below.
 
-Some substantial developments which are planned for this package are to:
+* _Multidimensional linear Gaussian models are often used when testing new methods because they can be solved exactly. Providing functions that return the exact Kalman filtering results and efficient approximations from the fully adapted auxiliary particle filter may be helpful._
+* Generalize the examples. For example, change the linear regression example so that users can specify their own prior hyper-parameters, response vector and design matrix.
+* Improve documentation by adding vignettes and potentially writing a journal article for JSS.
+* There are many applications for which the particle values can be represented by a vector of real numbers. Future work may consider vectorizing calculations and allowing for whole population move and initialization functions to speed up this common use case.
+* Add the option to track ancestral lines, which is useful for particle Gibbs (Andrieu, Doucet & Holenstein, 2010; Lindsten, Jordan and Schön, 2014).
+* Add an implementation of the iterated auxiliary particle filter (iAPF, Guarniero, Johansen & Lee (2016)). The iAPF is more general than the auxiliary particle filter and implementing it will showcase how state of the art particle filtering methods can be implemented using RcppSMC.
+* Potentially switch to Roxygen documentation for the .Rd files ([8](https://github.com/eddelbuettel/rcppsmc/pull/8)).
 
-* _Adding a general example for multi-dimensional linear Gaussian models. Competing SMC algorithms can be compared to results from the Kalman filter and from the fully adapted auxiliary particle filter._
-* Increased documentation: vignettes and potentially a journal article for JSS
-* Ancestral lines
-* Iterated auxiliary particle filter (more general than APF)
-* Generalize the examples
-* Vectorise more of the code and allow for whole population initialization and move functions.
-
-These plans are also reflected in the package TODO list.
+These plans will also be reflected in the package TODO file.
 
 ## References
 
-**_This section is not completed yet_**
-
+* Andrieu, C., Doucet, A., & Holenstein, R. (2010). Particle Markov chain Monte Carlo methods. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 72(3), 269-342.
+* Del Moral, P., Doucet, A., & Jasra, A. (2006). Sequential Monte Carlo samplers. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 68(3), 411-436.
+* Guarniero, P., Johansen, A. M., & Lee, A. (2016). The iterated auxiliary particle filter. Journal of the American Statistical Association (accepted).
+* Johansen, A. M. (2009). SMCTC: sequential Monte Carlo in C++. Journal of Statistical Software, 30(6), 1-41.
+* Lindsten, F., Jordan, M. I., & Schön, T. B. (2014). Particle Gibbs with ancestor sampling. Journal of Machine Learning Research, 15(1), 2145-2184.
