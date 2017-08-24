@@ -27,14 +27,14 @@ Prior to GSoC, RcppSMC provided support for a wide range of SMC methods and incl
 
 ## Progress
 
-Details on the progress made during GSoC, including links to issue tickets and pull requests, are given below.
+Details on the progress made during GSoC, including links to issue tickets and pull requests, are given below. These changes are described in more detail in the [changelog](https://github.com/eddelbuettel/rcppsmc/blob/master/ChangeLog).
 
 Work on the library:
 * The packaging and interface were updated to use Rcpp attributes and the automatic RNGscope ([4](https://github.com/eddelbuettel/rcppsmc/pull/4) and [5](https://github.com/eddelbuettel/rcppsmc/pull/5)). This led to a simpler interface from R and simplified use of random number generators in the examples.
 * Provided a generally applicable estimator for the ratio of normalizing constants and improved the existing estimators which are relevant to a small subset of cases ([7](https://github.com/eddelbuettel/rcppsmc/pull/7)). The normalizing constant is useful for Bayesian model choice and for pseudo-marginal methods where the likelihood can be estimated as the normalizing constant from a particle filter.
 * Provided a framework for additional algorithm parameters and their adaptation ([16](https://github.com/eddelbuettel/rcppsmc/issues/16), [19](https://github.com/eddelbuettel/rcppsmc/pull/19), [23](https://github.com/eddelbuettel/rcppsmc/issues/23) and [24](https://github.com/eddelbuettel/rcppsmc/pull/24)). Being able to adapt the parameters based on the population of particles is a major benefit of SMC over standard MCMC, and this was not possible to do using the library prior to GSoC. Users can now adapt the parameters at several stages (including before an MCMC step).
 * Added common adaptation methods for static Bayesian models ([17](https://github.com/eddelbuettel/rcppsmc/issues/17), [20](https://github.com/eddelbuettel/rcppsmc/pull/20) and [21](https://github.com/eddelbuettel/rcppsmc/pull/21)), including adaptation of the number of MCMC repeats, the covariance matrix for MCMC proposals and the temperature schedule.
-* Switched to a population level object rather than a particle level object ([2](https://github.com/eddelbuettel/rcppsmc/pull/2) and [3](https://github.com/eddelbuettel/rcppsmc/pull/3)). This change was done early on as it affected many parts of the library. Some of the internal code was vectorized, and further work on vectorization is planned (see future work section) to take advantage of the parallel nature of SMC.
+* Switched to a population level object rather than a particle level object ([2](https://github.com/eddelbuettel/rcppsmc/pull/2) and [3](https://github.com/eddelbuettel/rcppsmc/pull/3)). This change was done early on as it affected many parts of the library. Some of the internal code was vectorized using [RcppArmadillo](https://CRAN.R-project.org/package=RcppArmadillo), and further work on vectorization is planned (see future work section) to take advantage of the parallel nature of SMC.
 
 Work on the examples:
 * Added an example of SMC for static Bayesian models. Simple data annealing and likelihood annealing approaches to this example were both implemented ([9](https://github.com/eddelbuettel/rcppsmc/issues/9) and [10](https://github.com/eddelbuettel/rcppsmc/pull/10)). To demonstrate the new features for adaptation, which is essential for efficient implementation with static models, an adaptive version of likelihood annealing SMC was also implemented ([18](https://github.com/eddelbuettel/rcppsmc/issues/18) and [22](https://github.com/eddelbuettel/rcppsmc/pull/22)).
@@ -48,7 +48,7 @@ Some further developments which are planned for this package are given below.
 
 * _Multidimensional linear Gaussian models are often used when testing new methods because they can be solved exactly. Providing functions that return the exact Kalman filtering results and efficient approximations from the fully adapted auxiliary particle filter may be helpful._
 * Generalize the examples. For example, change the linear regression example so that users can specify their own prior hyper-parameters, response vector and design matrix.
-* Improve documentation by adding vignettes and potentially writing a journal article for JSS.
+* Further improve the documentation by adding vignettes and potentially writing a journal article for JSS.
 * There are many applications for which the particle values can be represented by a vector of real numbers. Future work may consider vectorizing calculations and allowing for whole population move and initialization functions to speed up this common use case.
 * Add the option to track ancestral lines, which is useful for particle Gibbs (Andrieu, Doucet & Holenstein, 2010; Lindsten, Jordan and Schön, 2014).
 * Add an implementation of the iterated auxiliary particle filter (iAPF, Guarniero, Johansen & Lee (2016)). The iAPF is more general than the auxiliary particle filter and implementing it will showcase how state of the art particle filtering methods can be implemented using RcppSMC.
