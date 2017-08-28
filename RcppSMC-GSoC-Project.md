@@ -27,7 +27,7 @@ Prior to GSoC, RcppSMC provided support for a wide range of SMC methods and incl
 
 ## Progress
 
-Details on the progress made during GSoC, including links to issue tickets and pull requests, are given below. These changes are described in more detail in the [changelog](https://github.com/eddelbuettel/rcppsmc/blob/master/ChangeLog).
+Details on the progress made during GSoC, including links to issue tickets and pull requests, are given below. These changes are described in more detail in the [changelog](https://github.com/eddelbuettel/rcppsmc/blob/master/ChangeLog). The differences between the code base [prior to GSoC](https://github.com/eddelbuettel/rcppsmc/tree/63bb33d6ed37e7718c2363f2c4fc1c1f93b8943b) and [at the completion of GSoC](https://github.com/eddelbuettel/rcppsmc/tree/e3db6123273f267cd7748efaa6c806f9d7ac085a) can be found [here](https://github.com/eddelbuettel/rcppsmc/compare/63bb33d6ed37e7718c2363f2c4fc1c1f93b8943b...e3db6123273f267cd7748efaa6c806f9d7ac085a).
 
 Work on the library:
 * The packaging and interface were updated to use Rcpp attributes and the automatic RNGscope ([4](https://github.com/eddelbuettel/rcppsmc/pull/4) and [5](https://github.com/eddelbuettel/rcppsmc/pull/5)). This led to a simpler interface from R and simplified use of random number generators in the examples.
